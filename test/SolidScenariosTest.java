@@ -32,6 +32,12 @@ public class SolidScenariosTest {
                         .equals("INVOICE S1 | total cents=9500 | collected cents=9500"));
         String email = captureOutput(() -> new OrderConfirmationNotifier().notifyConfirmed(order));
         check("Email confirmation", email.equals("EMAIL: Order confirmed: S1"));
+        // OCP: el descuento VIP se agrego como una politica nueva
+        DiscountCalculator calculator = new DiscountCalculator();
+        check("VIP discount 20%", calculator.finalAmount(new Order("S2", 10000, "VIP")) == 8000);
+        check("Existing discounts unchanged",
+                calculator.finalAmount(new Order("S3", 10000, "REGULAR")) == 9500
+                        && calculator.finalAmount(new Order("S4", 10000, "PREMIUM")) == 9000);
 //SCENARIOS
         System.out.println("Passed: " + passed);
     }

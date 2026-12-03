@@ -117,11 +117,13 @@ java -cp out SolidScenariosTest
 |---|---|
 | Invoice format | La factura conserva el formato `INVOICE ... | total cents=... | collected cents=...` |
 | Email confirmation | Se imprime `EMAIL: Order confirmed: S1` |
+| VIP discount 20% | 10000 centavos → 8000 |
+| Existing discounts unchanged | REGULAR 9500 y PREMIUM 9000 sobre 10000 |
 
 Al finalizar correctamente, aparece:
 
 ```text
-Passed: 2
+Passed: 4
 ```
 
 ## 5. Configuración inicial de Git y GitHub

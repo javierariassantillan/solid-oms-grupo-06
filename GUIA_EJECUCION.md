@@ -104,6 +104,26 @@ También se imprimen las facturas y notificaciones correspondientes a los pedido
 
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
 
+### 4.1. Escenarios adicionales (SOLID)
+
+Las ocho pruebas originales no cubren las funcionalidades nuevas. Por eso los escenarios adicionales están en `test/SolidScenariosTest.java`, que sigue el mismo estilo en Java puro. Se compilan y ejecutan después de la aplicación:
+
+```sh
+javac -cp out -d out -sourcepath src test/SolidScenariosTest.java
+java -cp out SolidScenariosTest
+```
+
+| Escenario | Comportamiento esperado |
+|---|---|
+| Invoice format | La factura conserva el formato `INVOICE ... | total cents=... | collected cents=...` |
+| Email confirmation | Se imprime `EMAIL: Order confirmed: S1` |
+
+Al finalizar correctamente, aparece:
+
+```text
+Passed: 2
+```
+
 ## 5. Configuración inicial de Git y GitHub
 
 Realiza esta configuración una sola vez, cuando el docente haya conformado los equipos y antes de comenzar SRP. El código original debe estar sin refactorizaciones y las ocho pruebas iniciales deben ser exitosas. Cada equipo utilizará un único repositorio durante las tres sesiones.

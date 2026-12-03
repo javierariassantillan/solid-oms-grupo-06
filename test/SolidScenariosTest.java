@@ -1,0 +1,38 @@
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+// Escenarios adicionales a las 8 pruebas de regresion originales.
+public class SolidScenariosTest {
+    private static int passed;
+
+    private static void check(String name, boolean condition) {
+        if (!condition) throw new AssertionError(name);
+        passed++;
+        System.out.println("PASS: " + name);
+    }
+
+    // Ejecuta la accion y devuelve lo que imprimio en consola.
+    private static String captureOutput(Runnable action) {
+        PrintStream original = System.out;
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(buffer, true));
+        try {
+            action.run();
+        } finally {
+            System.setOut(original);
+        }
+        return buffer.toString().trim();
+    }
+
+    public static void main(String[] args) {
+        // SRP: la factura y la notificacion salen de clases propias y conservan el formato
+        Order order = new Order("S1", 10000, "REGULAR");
+        check("Invoice format",
+                new InvoiceGenerator().generate(order, 9500, 9500)
+                        .equals("INVOICE S1 | total cents=9500 | collected cents=9500"));
+        String email = captureOutput(() -> new OrderConfirmationNotifier().notifyConfirmed(order));
+        check("Email confirmation", email.equals("EMAIL: Order confirmed: S1"));
+//SCENARIOS
+        System.out.println("Passed: " + passed);
+    }
+}

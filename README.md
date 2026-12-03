@@ -3,12 +3,11 @@
 
 ## 1. Información del equipo
 
-- Grupo:
+- Grupo: Martes_GR_6 (Calidad de Software, ISWZ3208)
 - Integrantes:
-  - 
-  - 
-  - 
-  - 
+  - Javier Arias
+  - Julián Torres
+  - Miguel Molina
 
 ## 2. Objetivo
 
@@ -20,22 +19,22 @@ comportamiento funcional.
 
 | Principio | Violación identificada | Solución implementada | Beneficio obtenido |
 |-----------|------------------------|-----------------------|--------------------|
-| SRP       |                        |                       |                    |
-| OCP       |                        |                       |                    |
-| LSP       |                        |                       |                    |
-| ISP       |                        |                       |                    |
-| DIP       |                        |                       |                    |
+| SRP | `OrderService` hacía tres cosas: procesaba el pedido, armaba el texto de la factura (`generateInvoice`) y enviaba el correo (`sendNotification`). Tenía tres razones distintas para cambiar. | Se extrajo `InvoiceGenerator` (formato de la factura) y `OrderConfirmationNotifier` (mensaje de confirmación). `OrderService` quedó solo coordinando el proceso. | Cambiar el formato de la factura o del correo ya no obliga a tocar el procesamiento del pedido. Cada parte se prueba por separado (escenarios *Invoice format* y *Email confirmation*). |
+| OCP | | | |
+| LSP | | | |
+| ISP | | | |
+| DIP | | | |
 
 ## 4. Verificación funcional
 
 | Comprobación | Resultado (PASS / FAIL) |
 |--------------|-------------------------|
-| Compilación y ejecución | |
-| Ocho pruebas de regresión originales | |
-| Descuento VIP del 20 % | |
-| Pago inmediato y diferido | |
-| Generación de facturas y notificaciones | |
-| Funcionamiento con un repositorio alternativo | |
+| Compilación y ejecución |  |
+| Ocho pruebas de regresión originales |  |
+| Descuento VIP del 20 % |  |
+| Pago inmediato y diferido |  |
+| Generación de facturas y notificaciones |  |
+| Funcionamiento con un repositorio alternativo |  |
 
 ## 5. Conclusión grupal
 

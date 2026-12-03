@@ -122,11 +122,12 @@ java -cp out SolidScenariosTest
 | Payment contract CreditCardPayment / DeferredPayment | Lo cobrado está entre 0 y el monto |
 | Immediate collects in full | Cobra 9500 de 9500 |
 | Deferred collects nothing now | Cobra 0 de 18000 |
+| Notifier uses only EmailSender | Un emisor de prueba con un solo método recibe `Order confirmed: S5` |
 
 Al finalizar correctamente, aparece:
 
 ```text
-Passed: 8
+Passed: 9
 ```
 
 ## 5. Configuración inicial de Git y GitHub

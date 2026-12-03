@@ -47,6 +47,13 @@ public class SolidScenariosTest {
         }
         check("Immediate collects in full", new CreditCardPayment().collectNow(9500) == 9500);
         check("Deferred collects nothing now", new DeferredPayment().collectNow(18000) == 0);
+        // ISP: un emisor de prueba solo implementa el metodo que se usa
+        final StringBuilder sent = new StringBuilder();
+        EmailSender recorder = new EmailSender() {
+            public void sendEmail(String message) { sent.append(message); }
+        };
+        new OrderConfirmationNotifier(recorder).notifyConfirmed(new Order("S5", 10000, "REGULAR"));
+        check("Notifier uses only EmailSender", sent.toString().equals("Order confirmed: S5"));
 //SCENARIOS
         System.out.println("Passed: " + passed);
     }

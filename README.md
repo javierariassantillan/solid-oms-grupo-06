@@ -20,7 +20,7 @@ comportamiento funcional.
 | Principio | Violación identificada | Solución implementada | Beneficio obtenido |
 |-----------|------------------------|-----------------------|--------------------|
 | SRP | `OrderService` hacía tres cosas: procesaba el pedido, armaba el texto de la factura (`generateInvoice`) y enviaba el correo (`sendNotification`). Tenía tres razones distintas para cambiar. | Se extrajo `InvoiceGenerator` (formato de la factura) y `OrderConfirmationNotifier` (mensaje de confirmación). `OrderService` quedó solo coordinando el proceso. | Cambiar el formato de la factura o del correo ya no obliga a tocar el procesamiento del pedido. Cada parte se prueba por separado (escenarios *Invoice format* y *Email confirmation*). |
-| OCP | | | |
+| OCP | `DiscountCalculator` elegía el porcentaje con una cadena de `if / else if` por tipo de cliente. Para cada descuento nuevo había que modificar el método `finalAmount`. | Se creó la interfaz `DiscountPolicy`, la implementación `CustomerTypeDiscount` y el catálogo `DiscountPolicies`. El calculador recorre las políticas y aplica la que corresponde. | Se pueden agregar políticas nuevas sin modificar la lógica de cálculo. Los descuentos REGULAR (5 %) y PREMIUM (10 %) dan los mismos valores que antes. |
 | LSP | | | |
 | ISP | | | |
 | DIP | | | |

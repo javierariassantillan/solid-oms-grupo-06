@@ -1,11 +1,21 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class DiscountCalculator {
+    private final List<DiscountPolicy> policies;
+
+    public DiscountCalculator() { this(DiscountPolicies.defaults()); }
+
+    public DiscountCalculator(List<DiscountPolicy> policies) {
+        this.policies = new ArrayList<>(policies);
+    }
+
     public long finalAmount(Order order) {
-        int percentage = 0;
-        if (order.getCustomerType().equals("REGULAR")) {
-            percentage = 5;
-        } else if (order.getCustomerType().equals("PREMIUM")) {
-            percentage = 10;
+        for (DiscountPolicy policy : policies) {
+            if (policy.appliesTo(order)) {
+                return policy.apply(order.getTotalCents());
+            }
         }
-        return order.getTotalCents() - order.getTotalCents() * percentage / 100;
+        return order.getTotalCents();
     }
 }

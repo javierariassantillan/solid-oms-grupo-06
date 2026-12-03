@@ -29,23 +29,25 @@ comportamiento funcional.
 
 | Comprobación | Resultado (PASS / FAIL) |
 |--------------|-------------------------|
-| Compilación y ejecución |  |
-| Ocho pruebas de regresión originales |  |
-| Descuento VIP del 20 % |  |
-| Pago inmediato y diferido |  |
-| Generación de facturas y notificaciones |  |
-| Funcionamiento con un repositorio alternativo |  |
+| Compilación y ejecución | PASS |
+| Ocho pruebas de regresión originales | PASS |
+| Descuento VIP del 20 % | PASS |
+| Pago inmediato y diferido | PASS |
+| Generación de facturas y notificaciones | PASS |
+| Funcionamiento con un repositorio alternativo | PASS |
+
+Detalle de cómo se verificó cada punto:
+
+- **Compilación y ejecución:** `java -cp out Main` imprime las mismas cuatro líneas del proyecto original (A01: 9500 cobrado 9500; A02: 18000 cobrado 0).
+- **Ocho pruebas originales:** `OrderManagementTest` termina con `Passed: 8`. Solo se adaptó la creación de `OrderService`, que ahora recibe sus dependencias. Las comprobaciones y los valores esperados son los mismos.
+- **Escenarios adicionales:** `SolidScenariosTest` termina con `Passed: 14`. Cubre la factura, el correo, el VIP (10000 → 8000), el contrato de pago, el emisor de correo y el repositorio alternativo, incluido el pedido inexistente.
 
 ## 5. Conclusión grupal
 
-Explica brevemente cuál fue la mejora de diseño más significativa
-del proyecto y por qué.
-
-Máximo 100 palabras.
+La mejora más significativa fue aplicar DIP sobre el repositorio, porque se apoya en todo lo anterior. Como `OrderService` ya no crea sus dependencias, se probó el mismo proceso con `ListOrderRepository` sin cambiar una sola línea de su lógica, y se obtuvieron los mismos resultados. También nos dejó la lección de LSP: el `instanceof DeferredPayment` era una señal de que el contrato de `Payment` no era cierto para todas las subclases. Al corregir el contrato, el caso especial desapareció en lugar de esconderse.
 
 ## 6. Instrucciones de ejecución
 
 Consultar el archivo GUIA_EJECUCION.md.
 
-Si la refactorización requiere cambios en los comandos de
-compilación o ejecución, actualizar dicho archivo.
+Los escenarios adicionales (VIP, contrato de pago, emisor de correo y repositorio alternativo) se ejecutan con `SolidScenariosTest`; los comandos están en la sección 4.1 de la guía.

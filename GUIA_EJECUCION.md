@@ -65,6 +65,8 @@ EMAIL: Order confirmed: A02
 | A01 | Regular | $100 | 5 % | $95 | $95 |
 | A02 | Premium | $200 | 10 % | $180 | $0 |
 
+Desde la refactorización DIP, `Main` crea las dependencias (repositorio, calculador de descuentos, generador de facturas y notificador) y se las entrega a `OrderService`. La salida es la misma del proyecto inicial.
+
 Los importes se manejan en centavos enteros para evitar los problemas de representación binaria de `double`. El pedido A02 utiliza pago diferido: su total es $180, pero no se cobra inmediatamente.
 
 ## 4. Compilación y ejecución de pruebas de regresión
@@ -123,11 +125,14 @@ java -cp out SolidScenariosTest
 | Immediate collects in full | Cobra 9500 de 9500 |
 | Deferred collects nothing now | Cobra 0 de 18000 |
 | Notifier uses only EmailSender | Un emisor de prueba con un solo método recibe `Order confirmed: S5` |
+| Alt repo immediate payment / deferred payment | Con `ListOrderRepository`: 9500 y 0 |
+| Alt repo stored regular / deferred order | Los pedidos guardados se recuperan |
+| Alt repo unknown order | `null` para un pedido inexistente |
 
 Al finalizar correctamente, aparece:
 
 ```text
-Passed: 9
+Passed: 14
 ```
 
 ## 5. Configuración inicial de Git y GitHub

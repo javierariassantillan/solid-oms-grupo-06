@@ -30,7 +30,7 @@ public class SolidScenariosTest {
         check("Invoice format",
                 new InvoiceGenerator().generate(order, 9500, 9500)
                         .equals("INVOICE S1 | total cents=9500 | collected cents=9500"));
-        String email = captureOutput(() -> new OrderConfirmationNotifier().notifyConfirmed(order));
+        String email = captureOutput(() -> new OrderConfirmationNotifier(new EmailNotification()).notifyConfirmed(order));
         check("Email confirmation", email.equals("EMAIL: Order confirmed: S1"));
         // OCP: el descuento VIP se agrego como una politica nueva
         DiscountCalculator calculator = new DiscountCalculator();
@@ -54,6 +54,17 @@ public class SolidScenariosTest {
         };
         new OrderConfirmationNotifier(recorder).notifyConfirmed(new Order("S5", 10000, "REGULAR"));
         check("Notifier uses only EmailSender", sent.toString().equals("Order confirmed: S5"));
+        // DIP: el mismo OrderService funciona con otro repositorio, sin cambiar su logica
+        OrderService listService = new OrderService(new ListOrderRepository(),
+                new DiscountCalculator(), new InvoiceGenerator(),
+                new OrderConfirmationNotifier(new EmailNotification()));
+        Order regular = new Order("L1", 10000, "REGULAR");
+        Order premium = new Order("L2", 20000, "PREMIUM");
+        check("Alt repo immediate payment", listService.processOrder(regular, new CreditCardPayment()) == 9500);
+        check("Alt repo deferred payment", listService.processOrder(premium, new DeferredPayment()) == 0);
+        check("Alt repo stored regular order", listService.findOrder("L1") == regular);
+        check("Alt repo stored deferred order", listService.findOrder("L2") == premium);
+        check("Alt repo unknown order", listService.findOrder("missing") == null);
 //SCENARIOS
         System.out.println("Passed: " + passed);
     }

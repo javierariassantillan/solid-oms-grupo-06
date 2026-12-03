@@ -1,8 +1,18 @@
+import java.util.Objects;
+
 public class OrderService {
-    private final MemoryOrderRepository repository = new MemoryOrderRepository();
-    private final DiscountCalculator discounts = new DiscountCalculator();
-    private final InvoiceGenerator invoices = new InvoiceGenerator();
-    private final OrderConfirmationNotifier notifier = new OrderConfirmationNotifier();
+    private final OrderRepository repository;
+    private final DiscountCalculator discounts;
+    private final InvoiceGenerator invoices;
+    private final OrderConfirmationNotifier notifier;
+
+    public OrderService(OrderRepository repository, DiscountCalculator discounts,
+                        InvoiceGenerator invoices, OrderConfirmationNotifier notifier) {
+        this.repository = Objects.requireNonNull(repository);
+        this.discounts = Objects.requireNonNull(discounts);
+        this.invoices = Objects.requireNonNull(invoices);
+        this.notifier = Objects.requireNonNull(notifier);
+    }
 
     public long processOrder(Order order, Payment payment) {
         long amount = discounts.finalAmount(order);

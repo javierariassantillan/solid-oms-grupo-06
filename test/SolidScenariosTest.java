@@ -38,6 +38,15 @@ public class SolidScenariosTest {
         check("Existing discounts unchanged",
                 calculator.finalAmount(new Order("S3", 10000, "REGULAR")) == 9500
                         && calculator.finalAmount(new Order("S4", 10000, "PREMIUM")) == 9000);
+        // LSP: las dos modalidades cumplen el mismo contrato, sin casos especiales
+        Payment[] payments = { new CreditCardPayment(), new DeferredPayment() };
+        for (Payment payment : payments) {
+            long collected = payment.collectNow(9500);
+            check("Payment contract " + payment.getClass().getSimpleName(),
+                    collected >= 0 && collected <= 9500);
+        }
+        check("Immediate collects in full", new CreditCardPayment().collectNow(9500) == 9500);
+        check("Deferred collects nothing now", new DeferredPayment().collectNow(18000) == 0);
 //SCENARIOS
         System.out.println("Passed: " + passed);
     }

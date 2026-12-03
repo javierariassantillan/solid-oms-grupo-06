@@ -119,11 +119,14 @@ java -cp out SolidScenariosTest
 | Email confirmation | Se imprime `EMAIL: Order confirmed: S1` |
 | VIP discount 20% | 10000 centavos → 8000 |
 | Existing discounts unchanged | REGULAR 9500 y PREMIUM 9000 sobre 10000 |
+| Payment contract CreditCardPayment / DeferredPayment | Lo cobrado está entre 0 y el monto |
+| Immediate collects in full | Cobra 9500 de 9500 |
+| Deferred collects nothing now | Cobra 0 de 18000 |
 
 Al finalizar correctamente, aparece:
 
 ```text
-Passed: 4
+Passed: 8
 ```
 
 ## 5. Configuración inicial de Git y GitHub

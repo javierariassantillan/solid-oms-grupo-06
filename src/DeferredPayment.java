@@ -1,4 +1,4 @@
-public class DeferredPayment extends Payment {
-    // Deferred orders collect nothing today.
-    public long pay(long amountCents) { return 0; }
+public class DeferredPayment implements Payment {
+    // Deferred orders collect nothing today; the full amount stays pending.
+    public long collectNow(long amountCents) { return 0; }
 }
